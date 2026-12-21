@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{BC167B4F-A484-4A7C-9E03-76189055A283}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>SortingProjectTests</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <VcpkgEnabled>false</VcpkgEnabled>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries Condition="'$(Configuration)' == 'Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)' == 'Release'">false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp23</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)..;$(ProjectDir)..\third_party\doctest;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <AdditionalOptions>/utf-8 /external:I "$(ProjectDir)..\third_party\doctest" %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <AdditionalDependencies>bcrypt.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="TestMain.cpp" />
+    <ClCompile Include="SortingAlgorithmsTests.cpp" />
+    <ClCompile Include="TracePlayerTests.cpp" />
+    <ClCompile Include="ArrayInputTests.cpp" />
+    <ClCompile Include="ArrayFileTests.cpp" />
+    <ClCompile Include="QuestionBankTests.cpp" />
+    <ClCompile Include="QuizBankFileTests.cpp" />
+    <ClCompile Include="QuizGraderTests.cpp" />
+    <ClCompile Include="QuizResultsTests.cpp" />
+    <ClCompile Include="QuizSessionTests.cpp" />
+    <ClCompile Include="..\SortingAlgorithms.cpp" />
+    <ClCompile Include="..\TracePlayer.cpp" />
+    <ClCompile Include="..\ArrayInput.cpp" />
+    <ClCompile Include="..\ArrayFile.cpp" />
+    <ClCompile Include="..\QuestionBank.cpp" />
+    <ClCompile Include="..\BankCipher.cpp" />
+    <ClCompile Include="..\QuizBankFile.cpp" />
+    <ClCompile Include="..\QuizGrader.cpp" />
+    <ClCompile Include="..\QuizResults.cpp" />
+    <ClCompile Include="..\QuizSession.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

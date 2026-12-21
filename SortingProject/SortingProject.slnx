@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="SortingProject.vcxproj" Id="3db8418d-fe3e-4e31-bf42-a25b66d24b0a" DefaultStartup="true" />
+  <Project Path="tests/SortingProject.Tests.vcxproj" Id="bc167b4f-a484-4a7c-9e03-76189055a283" />
+</Solution>

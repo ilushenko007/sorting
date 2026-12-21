@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{3DB8418D-FE3E-4E31-BF42-A25B66D24B0A}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>SortingProject</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <VcpkgEnabled>false</VcpkgEnabled>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries Condition="'$(Configuration)' == 'Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)' == 'Release'">false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp23</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\fltk\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <AdditionalOptions>/utf-8 /external:I "$(ProjectDir)third_party\fltk\include" %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <AdditionalLibraryDirectories>$(ProjectDir)third_party\fltk\lib\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies Condition="'$(Configuration)' == 'Debug'">fltkd.lib;comctl32.lib;ws2_32.lib;gdiplus.lib;bcrypt.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies Condition="'$(Configuration)' == 'Release'">fltk.lib;comctl32.lib;ws2_32.lib;gdiplus.lib;bcrypt.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="ArrayFile.cpp" />
+    <ClCompile Include="ArrayInput.cpp" />
+    <ClCompile Include="BankCipher.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="MainWindow.cpp" />
+    <ClCompile Include="QuestionBank.cpp" />
+    <ClCompile Include="QuizBankFile.cpp" />
+    <ClCompile Include="QuizGrader.cpp" />
+    <ClCompile Include="QuizResults.cpp" />
+    <ClCompile Include="QuizSession.cpp" />
+    <ClCompile Include="QuizWindow.cpp" />
+    <ClCompile Include="SortingAlgorithms.cpp" />
+    <ClCompile Include="TheoryWindow.cpp" />
+    <ClCompile Include="TracePlayer.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="ArrayFile.h" />
+    <ClInclude Include="ArrayInput.h" />
+    <ClInclude Include="BankCipher.h" />
+    <ClInclude Include="FileDialog.h" />
+    <ClInclude Include="MainWindow.h" />
+    <ClInclude Include="QuestionBank.h" />
+    <ClInclude Include="QuizBankFile.h" />
+    <ClInclude Include="QuizGrader.h" />
+    <ClInclude Include="QuizResults.h" />
+    <ClInclude Include="QuizSession.h" />
+    <ClInclude Include="QuizWindow.h" />
+    <ClInclude Include="SortingAlgorithms.h" />
+    <ClInclude Include="TheoryWindow.h" />
+    <ClInclude Include="TracePlayer.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="theory\**\*.html" />
+    <None Include="quiz\questions.txt" />
+    <None Include="quiz\questions.bank" />
+    <None Include="quiz\README.txt" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="CopyTeachingMaterials" AfterTargets="Build">
+    <ItemGroup>
+      <TheoryPage Include="theory\**\*.html" />
+    </ItemGroup>
+    <Copy SourceFiles="@(TheoryPage)"
+          DestinationFiles="@(TheoryPage->'$(OutDir)theory\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+    <Copy SourceFiles="quiz\questions.bank;quiz\README.txt" DestinationFolder="$(OutDir)quiz" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

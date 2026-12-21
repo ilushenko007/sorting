@@ -1,0 +1,25 @@
+.vs/
+[Bb]in/
+[Oo]bj/
+x64/
+x86/
+Debug/
+Release/
+*.user
+*.suo
+*.obj
+*.pdb
+*.ipdb
+*.iobj
+*.ilk
+*.exe
+*.tlog
+*.lastbuildstate
+*.tsv
+~$*.docx
+
+# These are inputs to the build. Debug and Release are excluded elsewhere.
+!SortingProject/third_party/fltk/lib/Debug/
+!SortingProject/third_party/fltk/lib/Debug/fltkd.lib
+!SortingProject/third_party/fltk/lib/Release/
+!SortingProject/third_party/fltk/lib/Release/fltk.lib
