@@ -13,7 +13,7 @@
 Из **Developer PowerShell for VS** в корне репозитория можно собрать решение и запустить модульные тесты так.
 
 ```powershell
-msbuild .\SortingProject\SortingProject.slnx /m /p:Configuration=Debug /p:Platform=x64
+msbuild .\SortingProject\SortingProject.slnx /m:1 /p:Configuration=Debug /p:Platform=x64
 .\SortingProject\x64\Debug\SortingProject.Tests.exe
 ```
 
