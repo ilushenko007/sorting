@@ -223,7 +223,7 @@ MainWindow::~MainWindow()
 
 void MainWindow::createControls()
 {
-    makeLabel(22, 14, 298, 20, "Массив");
+    makeLabel(22, 14, 100, 20, "Массив");
     makeLabel(444, 14, 250, 20, "Алгоритм");
     input_ = new Fl_Input(22, 38, 298, 32);
     input_->value("7 3 5 1");
@@ -235,6 +235,23 @@ void MainWindow::createControls()
     algorithm_->value(0);
     start_ = new Fl_Button(706, 38, 92, 32, "Начать");
     quiz_ = new Fl_Button(808, 38, 90, 32, "Тест");
+    auto* cases = new Fl_Menu_Button(270, 10, 162, 24, "Особые случаи");
+    static constexpr pair<const char*, const char*> examples[] = {
+        {"Один элемент", "42"},
+        {"Уже отсортирован", "1 2 3 4"},
+        {"Обратный порядок", "4 3 2 1"},
+        {"Повторяющиеся числа", "2 2 1"}
+    };
+    for (const auto& example : examples) {
+        cases->add(example.first);
+    }
+    cases->callback([](Fl_Widget* widget, void* data) {
+        auto* window = static_cast<MainWindow*>(data);
+        const auto& [title, numbers] = examples[static_cast<Fl_Menu_Button*>(widget)->value()];
+        window->input_->value(numbers);
+        window->start();
+        window->status_->copy_label(format("Особый случай: {}", title).c_str());
+    }, this);
     auto* help = new Fl_Menu_Button(780, 10, 118, 24, "Справка");
     help->add("Как работать с программой", FL_F + 1,
               [](Fl_Widget*, void* data) { static_cast<MainWindow*>(data)->openHelp(); }, this);
